@@ -1,0 +1,30 @@
+import subprocess
+import time
+import os
+a=0
+b=input("Enter the location of the folder that is an git repository: ")
+os.chdir(b)
+
+def has_changes():
+    # Check for unstaged or staged changes
+    unstaged = subprocess.run(['git', 'diff', '--quiet'])
+    staged = subprocess.run(['git', 'diff', '--cached', '--quiet'])
+    return unstaged.returncode != 0 or staged.returncode != 0
+
+def stage_all():
+    subprocess.run(['git', 'add', '.'])
+
+def commit_changes():
+    subprocess.run(['git', 'commit', '-m', 'Auto commit'])
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+while True:
+    a += 1
+    clear_screen()
+    if has_changes():
+        stage_all()
+        time.sleep(1)
+        commit_changes()
+        print("Changes committed. Number of commits:", a)
+    time.sleep(5)
